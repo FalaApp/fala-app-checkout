@@ -109,9 +109,11 @@ async function lookupPartner(code) {
     return local && local.ativo !== false ? local : null;
   }
 }
+// Quem entra sem link de parceiro é venda direta: parceiro "falaapp" (comissão zero).
+const DEFAULT_PARTNER_CODE = "falaapp";
 async function partnerOf(req) {
-  const code = normalizePartnerCode(req.body?.partner) || normalizePartnerCode(req.cookies?.fa_partner);
-  if (!code) return null;
+  const code =
+    normalizePartnerCode(req.body?.partner) || normalizePartnerCode(req.cookies?.fa_partner) || DEFAULT_PARTNER_CODE;
   const entry = await lookupPartner(code);
   return { code, name: entry?.name || null, registered: !!entry };
 }
@@ -433,6 +435,10 @@ app.post("/api/orcamento/:token/pagar", async (req, res) => {
       province: province?.trim() || undefined,
       notificationDisabled: false,
       externalReference: `falaapp-quote-${token}`,
+      // Proposta comercial é feita só pelo administrativo da FalaApp: o cliente é do
+      // parceiro "falaapp" (a sincronização de parceiros lê este grupo e o código).
+      groupName: `Parceiro ${DEFAULT_PARTNER_CODE}`,
+      observations: `Proposta comercial FalaApp (código ${DEFAULT_PARTNER_CODE}) em ${new Date().toISOString()}`,
     });
 
     // 3. Criar assinatura
