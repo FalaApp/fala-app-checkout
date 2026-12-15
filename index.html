@@ -846,102 +846,6 @@ input.invalid{border-color:var(--err);box-shadow:0 0 0 3px rgba(244,127,164,.1)}
 }
 .sec-seal svg{width:12px;height:12px}
 
-/* ─── Floating WhatsApp (Lana) ─── */
-.wa-fab{
-  position:fixed;bottom:24px;right:24px;z-index:9999;
-  width:60px;height:60px;border-radius:50%;
-  background:#25D366;color:#fff;border:none;cursor:pointer;
-  box-shadow:0 6px 20px rgba(37,211,102,.45);
-  display:flex;align-items:center;justify-content:center;
-  transition:transform .2s,box-shadow .2s;
-  animation:waPulse 2s ease infinite;
-}
-.wa-fab:hover{transform:scale(1.08);box-shadow:0 10px 28px rgba(37,211,102,.6)}
-.wa-fab svg{width:32px;height:32px;fill:#fff}
-@keyframes waPulse{
-  0%,100%{box-shadow:0 6px 20px rgba(37,211,102,.45),0 0 0 0 rgba(37,211,102,.5)}
-  50%{box-shadow:0 6px 20px rgba(37,211,102,.45),0 0 0 14px rgba(37,211,102,0)}
-}
-.wa-notif{
-  position:absolute;top:-4px;right:-4px;
-  width:20px;height:20px;border-radius:50%;
-  background:#f44336;color:#fff;font-size:12px;font-weight:800;
-  display:flex;align-items:center;justify-content:center;
-  border:2px solid #fff;
-}
-
-.wa-box{
-  position:fixed;bottom:96px;right:24px;z-index:9999;
-  width:340px;max-width:calc(100vw - 48px);
-  background:#fff;border-radius:14px;overflow:hidden;
-  box-shadow:0 20px 60px rgba(0,0,0,.35);
-  font-family:'Nunito',sans-serif;color:#111;
-  transform-origin:bottom right;
-  transform:scale(.85) translateY(10px);opacity:0;pointer-events:none;
-  transition:transform .25s ease,opacity .2s ease;
-}
-.wa-box.open{transform:scale(1) translateY(0);opacity:1;pointer-events:auto}
-
-.wa-head{
-  background:#075E54;color:#fff;padding:14px 16px;
-  display:flex;align-items:center;gap:12px;
-}
-.wa-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#ccc}
-.wa-head-info{flex:1;min-width:0}
-.wa-head-name{font-size:15px;font-weight:700;line-height:1.2}
-.wa-head-status{font-size:12px;opacity:.85;margin-top:2px}
-.wa-close{
-  background:transparent;border:none;color:#fff;opacity:.8;cursor:pointer;
-  width:24px;height:24px;display:flex;align-items:center;justify-content:center;
-  border-radius:4px;transition:opacity .2s,background .2s;
-}
-.wa-close:hover{opacity:1;background:rgba(255,255,255,.12)}
-.wa-close svg{width:18px;height:18px}
-
-.wa-body{
-  background:#e5ddd5;
-  background-image:
-    linear-gradient(rgba(229,221,213,.9),rgba(229,221,213,.9)),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><circle cx='20' cy='20' r='1' fill='%23c7bfb5' opacity='.4'/></svg>");
-  padding:18px 14px;min-height:130px;max-height:260px;overflow-y:auto;
-}
-.wa-bubble{
-  background:#fff;border-radius:0 8px 8px 8px;
-  padding:10px 12px;max-width:85%;
-  box-shadow:0 1px 1px rgba(0,0,0,.08);
-  position:relative;
-  animation:waSlide .3s ease;
-}
-@keyframes waSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.wa-bubble-name{font-size:12px;font-weight:700;color:#075E54;margin-bottom:2px}
-.wa-bubble-text{font-size:14px;line-height:1.4;color:#303030}
-.wa-bubble-time{font-size:10px;color:#999;text-align:right;margin-top:4px}
-
-.wa-foot{
-  background:#f0f0f0;padding:10px;
-  display:flex;align-items:center;gap:8px;
-}
-.wa-foot input{
-  flex:1;background:#fff;border:none;border-radius:20px;
-  padding:10px 14px;font-size:14px;outline:none;color:#111;
-  font-family:'Nunito',sans-serif;
-}
-.wa-foot input::placeholder{color:#999}
-.wa-foot button{
-  width:40px;height:40px;border-radius:50%;
-  background:#25D366;border:none;color:#fff;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:transform .15s,background .15s;
-}
-.wa-foot button:hover{background:#1ebe5c;transform:scale(1.05)}
-.wa-foot button:disabled{background:#ccc;cursor:not-allowed;transform:none}
-.wa-foot button svg{width:18px;height:18px;fill:#fff}
-
-@media(max-width:480px){
-  .wa-box{right:12px;bottom:84px;width:calc(100vw - 24px)}
-  .wa-fab{right:16px;bottom:16px}
-}
-
 /* ── stagger animation ── */
 @keyframes featIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 .plan-item.sel .feat{opacity:0;animation:featIn .28s ease forwards}
@@ -2106,39 +2010,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 
-<!-- ── Floating WhatsApp (Lana do FalaApp) ── -->
-<div class="wa-box" id="waBox" role="dialog" aria-label="Chat WhatsApp">
-  <div class="wa-head">
-    <img src="https://storage.fala.app.br/main/files/4.png" alt="Lana do FalaApp" onerror="this.style.visibility='hidden'">
-    <div class="wa-head-info">
-      <div class="wa-head-name">Lana do FalaApp</div>
-      <div class="wa-head-status">Responde na hora!</div>
-    </div>
-    <button class="wa-close" id="waClose" aria-label="Fechar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-    </button>
-  </div>
-  <div class="wa-body" id="waBody">
-    <div class="wa-bubble">
-      <div class="wa-bubble-name">Lana do FalaApp</div>
-      <div class="wa-bubble-text">Olá, estou pronta para falar com você!</div>
-      <div class="wa-bubble-time" id="waTime"></div>
-    </div>
-  </div>
-  <form class="wa-foot" id="waForm" autocomplete="off">
-    <input type="text" id="waInput" placeholder="Escreva uma mensagem..." maxlength="500">
-    <button type="submit" aria-label="Enviar">
-      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-    </button>
-  </form>
-</div>
-
-<button class="wa-fab" id="waFab" aria-label="Abrir WhatsApp">
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-  </svg>
-  <span class="wa-notif">1</span>
-</button>
+<!-- Chat do site da Lana (falaapp-chat.js): só abre nos domínios liberados no painel. -->
+<script src="https://admin.fala.app.br/falaapp-chat.js" data-key="fc_RRxw4_g1v_6FVpsbdphy3hhm" async></script>
 
 <script>
 const API_ENDPOINT='/api/create-subscription';
@@ -3003,48 +2876,20 @@ function closeTrial(){
   });
 })();
 
-// ── Floating WhatsApp (Lana) ─────────────────────────────────
+// ── Chat do site da Lana ─────────────────────────────────
+// Conta a primeira conversa deste navegador (o chat também avisa "started"
+// quando um visitante que já conversou volta).
 (function(){
-  const WA_PHONE='558137884110';
-  const fab=document.getElementById('waFab');
-  const box=document.getElementById('waBox');
-  const closeBtn=document.getElementById('waClose');
-  const form=document.getElementById('waForm');
-  const input=document.getElementById('waInput');
-  const timeEl=document.getElementById('waTime');
-  const notif=fab.querySelector('.wa-notif');
-
-  const now=new Date();
-  timeEl.textContent=now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-
-  function openChat(){
-    box.classList.add('open');
-    if(notif) notif.style.display='none';
-    setTimeout(()=>input.focus(),280);
-    gtmPush('whatsapp_chat_opened', {channel: 'whatsapp', source: 'floating_widget'});
-  }
-  function closeChat(){
-    box.classList.remove('open');
-    gtmPush('whatsapp_chat_closed', {channel: 'whatsapp', source: 'floating_widget'});
-  }
-
-  fab.addEventListener('click',()=>{
-    box.classList.contains('open')?closeChat():openChat();
-  });
-  closeBtn.addEventListener('click',closeChat);
-
-  form.addEventListener('submit',(e)=>{
-    e.preventDefault();
-    const msg=input.value.trim();
-    const text=msg||'Olá! Gostaria de falar com a equipe do FalaApp.';
-    const url='https://wa.me/'+WA_PHONE+'?text='+encodeURIComponent(text);
-    gtmPush('whatsapp_message_sent', {
-      channel: 'whatsapp',
-      source: 'floating_widget',
-      has_custom_message: Boolean(msg)
-    });
-    window.open(url,'_blank');
-    input.value='';
+  const ORIGIN='https://admin.fala.app.br';
+  const FLAG='falaapp-chat:fc_RRxw4_g1v_6FVpsbdphy3hhm:started';
+  let started=false;
+  try{started=localStorage.getItem(FLAG)==='1'}catch(e){}
+  window.addEventListener('message',(e)=>{
+    if(e.origin!==ORIGIN||started) return;
+    const d=e.data||{};
+    if(d.source!=='falaapp-chat'||d.type!=='started') return;
+    started=true;
+    gtmPush('site_chat_start', {channel: 'site_chat', source: 'floating_widget'});
   });
 })();
 
