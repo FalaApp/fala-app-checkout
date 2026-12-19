@@ -6,11 +6,13 @@
 <link rel="icon" href="/favicon.ico">
 
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<!-- Consentimento de cookies (LGPD): antes de qualquer rastreador -->
+<script src="/consent.js"></script>
+<script>window.falaConsent && falaConsent.onGrant(function(){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NJ6B6LGZ');</script>
+})(window,document,'script','dataLayer','GTM-NJ6B6LGZ');});</script>
 <!-- End Google Tag Manager -->
 
 <!-- SEO (padronizado com fala.app.br) -->
@@ -56,6 +58,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  window.falaConsent && falaConsent.onGrant(function () {
   (function (c, l, a, r, i, t, y) {
     c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
     t = l.createElement(r); t.async = 1;
@@ -63,6 +67,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     y = l.getElementsByTagName(r)[0];
     y.parentNode.insertBefore(t, y);
   })(window, document, 'clarity', 'script', 'j7xmlkna3e');
+  });
 </script>
 
 <!-- Meta Pixel Code -->
@@ -75,6 +80,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('consent', window.falaConsent && falaConsent.granted() ? 'grant' : 'revoke');
   fbq('init', '305877612178798');
   fbq('track', 'PageView');
 </script>
@@ -1306,10 +1312,7 @@ body.bf .wz-steps li::before{border-radius:0}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NJ6B6LGZ"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<!-- Sem JavaScript não há como pedir consentimento: sem rastreio por noscript -->
 <canvas id="bgCanvas"></canvas>
 <div class="bc bc1"></div><div class="bc bc2"></div>
 <div class="bg bga"></div><div class="bg bgb"></div>
