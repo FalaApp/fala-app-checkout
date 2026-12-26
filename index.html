@@ -1440,7 +1440,7 @@ body.bf .wz-steps li::before{border-radius:0}
               </div>
               <div class="platform-feat">
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <span>Scanner de qualidade</span>
+                <span>Resumo Inteligente</span>
               </div>
             </div>
           </div>
@@ -1528,7 +1528,7 @@ body.bf .wz-steps li::before{border-radius:0}
               </div>
               <div class="platform-feat">
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <span>Scanner de qualidade</span>
+                <span>Resumo Inteligente</span>
               </div>
             </div>
           </div>
@@ -1614,7 +1614,7 @@ body.bf .wz-steps li::before{border-radius:0}
               </div>
               <div class="platform-feat">
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <span>Scanner de qualidade</span>
+                <span>Resumo Inteligente</span>
               </div>
             </div>
           </div>
@@ -1700,7 +1700,7 @@ body.bf .wz-steps li::before{border-radius:0}
               </div>
               <div class="platform-feat">
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <span>Scanner de qualidade</span>
+                <span>Resumo Inteligente</span>
               </div>
             </div>
           </div>
@@ -2811,6 +2811,10 @@ window.addEventListener('DOMContentLoaded', function(){
 function um(id){document.getElementById(id).classList.remove('invalid')}
 
 // ── Teste Grátis 7 dias (Modal) ──────────────────────────────
+// fala.app.br abre o checkout com ?teste: já mostra o formulário do teste grátis.
+window.addEventListener('DOMContentLoaded',()=>{
+  if(new URLSearchParams(location.search).has('teste')) openTrial();
+});
 function openTrial(){
   const m=document.getElementById('trialModal');
   m.classList.add('open');
